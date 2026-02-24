@@ -15,5 +15,5 @@ provider "azurerm" {
 
 resource "azurerm_resource_group" "repro" {
   name     = "rg-tfc-repro-test-mahima"
-  location = "East US"
+  location = "East US" 
 }
