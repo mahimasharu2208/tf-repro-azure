@@ -4,7 +4,8 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.100" # adjust if customer uses different
+      # IMPORTANT: start with customer's version
+      version = "~> 3.100"
     }
   }
 }
@@ -14,6 +15,14 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "repro" {
-  name     = "rg-tfc-repro-test-mahima"
-  location = "East US" 
+  name     = "rg-identity-repro-mahima"
+  location = "East US"
+}
+
+resource "azurerm_service_plan" "repro" {
+  name                = "asp-identity-repro-mahima"
+  location            = azurerm_resource_group.repro.location
+  resource_group_name = azurerm_resource_group.repro.name
+  os_type             = "Linux"
+  sku_name            = "B1"
 }
