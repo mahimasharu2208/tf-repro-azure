@@ -16,7 +16,7 @@ provider "azurerm" {
 
 resource "azurerm_resource_group" "repro" {
   name     = "rg-identity-repro-mahima"
-  location = "East US"
+  location = "West Europe"
 }
 
 resource "azurerm_service_plan" "repro" {
